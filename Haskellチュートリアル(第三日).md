@@ -2,7 +2,6 @@
 
 * 復習
 * Haskellの基礎''
-* Haskellの応用'
 * YesodでBlogシステムを作ってみよう(後編)
 
 # 復習
@@ -90,17 +89,31 @@ StateT関数に対してはrunStateT関数が用意されている。
 
 これは定番の手法なので覚えておくとよいでしょう。
 
+実は、HandlerもIOをHandlerTで変換して定義されている。liftIOを使えばputStrLnを呼び出すこともできる。
+
+### Facebook APIの使い方
+
 Facebook: http://hackage.haskell.org/package/fb-0.14.11/docs/Facebook.html
 
-実は、HandlerもIOをHandlerTで変換して定義されている。liftIOを使えばputStrLnを呼び出すこともできる。
+runYesodFbTの中でFacebookT Auth Handlerモナドを使うことができる。
+
+    ...
+    mtoken <- getUserAccessToken
+    case mtoken of
+      Nothing -> redirect ("/" :: Text)
+      Just token -> do
+        friends <- runYesodFbT $ do
+          Pager frnds _ _ <- getUserFriends "me" [] token
+          return $ map friendName frnds
+    ...
+
+詳しくはMonadGachaのサンプルを参照。
 
 練習1
 
 getSmileR関数を変更し、標準出力にtextを表示するように変更してください。
 
 (実際にはログを出力する仕組みが用意されているのであまり標準出力は使わない)
-
-# Haskellの応用'
 
 # YesodでBlogシステムを作ってみよう(後編)
 
