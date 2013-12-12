@@ -66,6 +66,8 @@ f x = (g . h . i) x は f = g . h . i と同じ。
 
 「モナドとは何か」 http://www.sampou.org/haskell/a-a-monads/html/introduction.html#what
 
+この辺はあまり気にしなくてもよい。
+
 ### モナドとは
 
 一番始めの方に出てきたプログラム
