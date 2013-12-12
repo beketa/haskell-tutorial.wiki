@@ -377,7 +377,7 @@ http://www.yesodweb.com/book/shakespearean-templates
 
 ## フォーム
 
-    data Car = Car String String Int
+    data Car = Car Text Text Int
 
 これを入力するフォームを作りたい。
 
@@ -387,9 +387,9 @@ Scaffoldにはデータ型からそれを入出力するフォームの型を作
 
     carForm :: Form Car
     carForm = renderDivs $ Car
-      <*> areq textField "Company" Nothing
-      <$> areq textField "Model" Nothing
-      <$> areq intField "Year" Nothing
+      <$> areq textField "Company" Nothing
+      <*> areq textField "Model" Nothing
+      <*> areq intField "Year" Nothing
 
 アプリカティブ!
 
