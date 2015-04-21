@@ -549,6 +549,7 @@ We can make a scaffold by yesod init command.
 
 Select sqlite for DB for now.
 
+    $ cabal sandbox init
     $ cabal install --only-dependencies  <- This option is recommended.
     $ yesod devel
 
