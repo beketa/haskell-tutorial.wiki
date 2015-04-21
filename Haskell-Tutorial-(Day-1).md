@@ -118,7 +118,7 @@ Examples
     hello name = "Hello, " ++ name ++ "(^_^)/"
 
 - A name of a function must start with a lowercase letter
-- '(' and ')' are not necessary to specify parameters of a function
+- You can not use '(' and ')' to specify parameters of a function
 
 Practice 2
 
