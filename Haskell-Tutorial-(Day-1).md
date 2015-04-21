@@ -17,11 +17,11 @@ http://www.haskell.org/platform/
     $ cabal update
     $ cabal install yesod-platform yesod-bin
 
-Add path.
+Add path to $PATH environment variable.
 
-- Windows: %APPDATA%\cabal\bin
 - Mac: $(HOME)/Library/Haskell/bin
 - Linux: $(HOME)/.cabal/bin
+- Windows: %APPDATA%\cabal\bin
 
 ## Setting editor
 
