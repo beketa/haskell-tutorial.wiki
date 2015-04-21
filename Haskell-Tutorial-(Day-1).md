@@ -549,8 +549,17 @@ We can make a scaffold by yesod init command.
 
 Select sqlite for DB for now.
 
+You may need to fix 2 things in the generated scaffold.
+
+- Add "{-# LANGUAGE TypeSynonymInstances #-}" at the top of Model.hs
+- Add "< 2" at the last line of Smile.cabal after "hspec".
+
+cd to the generated directory.
+
+Run the following commands.
+
     $ cabal sandbox init
-    $ cabal install --only-dependencies  <- This option is recommended.
+    $ cabal install -j --enable-tests --max-backjumps=-1 --reorder-goals --only-dependencies  <- This option is recommended.
     $ yesod devel
 
 ## Add handler
@@ -564,6 +573,6 @@ Edit the generated file.
 
 You may want to try the following URL:
 
-http://localhost:3000/smile/%3Cscript%3Ealert(%22baka%22)%3C%2Fscript%3E
+http://localhost:3000/smile/%3Cscript%3Ealert(%22Hello,%20world.%22)%3C%2Fscript%3E
 
 That is all for today. Thank you.
