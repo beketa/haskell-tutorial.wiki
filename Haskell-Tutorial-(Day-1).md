@@ -551,7 +551,7 @@ Select sqlite for DB for now.
 
 You may need to fix 2 things in the generated scaffold.
 
-- Add "{-# LANGUAGE TypeSynonymInstances #-}" at the top of Model.hs
+- Add "{-# LANGUAGE FlexibleInstances #-}" at the top of Model.hs
 - Add "< 2" at the last line of Smile.cabal after "hspec".
 
 cd to the generated directory.
