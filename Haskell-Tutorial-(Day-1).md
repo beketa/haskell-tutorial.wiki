@@ -34,7 +34,7 @@ I recommend you to install ghc-mod. It is very convenient.
 
 ### Emacs
 
-Install haskell-mode using package-install or something and add the following settings to .emace.el.
+Install haskell-mode and ghc using package-install or something and add the following settings to .emace.el.
 
     (add-hook 'haskell-mode-hook
 	      '(lambda () (turn-on-haskell-indentation) (interactive-haskell-mode) (ghc-init)))
