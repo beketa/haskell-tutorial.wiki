@@ -15,6 +15,7 @@ http://www.haskell.org/platform/
 ## Installing Yesod
 
     $ cabal update
+    $ cabal install alex happy
     $ cabal install yesod-platform yesod-bin
 
 Add path to $PATH environment variable.
@@ -29,7 +30,7 @@ You may want to configure your text editor for Haskell later.
 
 I recommend you to install ghc-mod. It is very convenient.
 
-    $ cabal install alex happy ghc-mod
+    $ cabal install ghc-mod
 
 ### Emacs
 
