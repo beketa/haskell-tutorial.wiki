@@ -568,6 +568,9 @@ Run the following commands.
 ## Add handler
 
     $ yesod add-handler
+    Name of route (without trailing R): Smile
+    Enter route pattern (ex: /entry/#EntryId): /smile/#String
+    Enter space-separated list of methods (ex: GET POST): GET
 
 Edit the generated file.
 
