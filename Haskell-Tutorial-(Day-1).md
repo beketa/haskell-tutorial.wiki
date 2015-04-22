@@ -528,13 +528,13 @@ A module can be imported as follows:
     import qualified Hoge       -- (3)
     import qualified Hoge as H  -- (4)
 
-By (1), hoge can be used by hoge and Hoge.hoge.
+By (1), hoge can be referred by hoge and Hoge.hoge.
 
-By (2), hoge can be used by hoge and H.hoge.
+By (2), hoge can be referred by hoge and H.hoge.
 
-By (3), hoge can be used by Hoge.hoge, not by hoge.
+By (3), hoge can be referred by Hoge.hoge, not by hoge.
 
-By (4), hoge can be used by H.hoge.
+By (4), hoge can be referred by H.hoge.
 
 Practice 10
 
