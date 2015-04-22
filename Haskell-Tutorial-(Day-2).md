@@ -155,11 +155,9 @@ Practice 3
 
 Modify this function so that it outputs an error message when the input string is "" and exits.
 
-### IO以外のモナド
+### Maybe monad
 
-IOでなくてもMonadのインスタンスであればdoを使うことができます。
-
-Maybeという型もモナドである。
+You can use do notation for other instances of Monad even if it is not IO. "Maybe" is one of instances of Monad.
 
     Prelude> :i Maybe
     data Maybe a = Nothing | Just a 	-- Defined in `Data.Maybe'
@@ -167,9 +165,11 @@ Maybeという型もモナドである。
     instance Monad Maybe -- Defined in `Data.Maybe'
     ...
 
-Maybeの場合、do全体の値は、一回でもNothingが出てきたらNothing、そうでなければ最後のJustになる。
+In case of Maybe, value of whole do notation is Nothing if there is any Nothing in do notation, otherwise the value of the last expression.
 
-*doは必ずしも順番に実行するという意味ではない*
+"do" does not mean expressions are evaluated from top to bottom. Meaning depends on instance of monad.
+
+Example
 
     hoge = do
       Just "Hoge"
@@ -181,43 +181,43 @@ Maybeの場合、do全体の値は、一回でもNothingが出てきたらNothin
       Nothing
       return 10
 
-実行結果
+Result
 
     *Main> hoge
     Just (1,2)
     *Main> fuga
     Nothing
 
-lookup :: Eq a => a -> [(a, b)] -> Maybe b を使ってみる。
+You can use lookup :: Eq a => a -> [(a, b)] -> Maybe b in do notation.
 
     mails = [ ("beketa", "beketa@gmail.com" ), ( "hoge", "hoge@yahoo.co.jp" ) ]
     passwords = [ ("beketa@gmail.com", "fugafuga" ), ( "hoge@yahoo.co.jp", "hogehoge" ) ]
 
-名前からパスワードを探す関数を作りたい。
+Suppose you would like to write a function to search password from name.
 
     lookupPassword name =
       case lookup name mails of
         Nothing -> Nothing
         Just mail -> lookup mail passwords
 
-モナドを使うと多少は短く書ける。
+You can write the same function as follows.
 
-    lookupPasswd name = do
+    monadicLookupPasswd name = do
       mail <- lookup name mails
       lookup mail passwords
 
-うまく使えるところであれば便利かも。
+It might be convenient in some cases.
 
-### Yesodで出てくるモナド
+### Monad in Yesod
 
-前回でてきたYesodの例
+Remember yesterday's Yesod example.
 
     getSmileR :: String -> Handler Html
     getSmileR text = defaultLayout [whamlet|<h1>#{text ++ " (^_^)/"}|]
 
-Handlerも実はモナドです。
+Actually, Handler is an instance of monad.
 
-Yesodのライブラリの関数の例
+Examples of Yesod library functions.
 
     lookupCookie :: Text -> Handler (Maybe Text)
 
@@ -226,21 +226,20 @@ Yesodのライブラリの関数の例
 
     notFound :: Handler a
 
-    ※多少ごまかしてます
+    ※Precisely speaking, this is not true.
 
-これらの関数はHandlerの中でしか呼び出せない。逆にHandlerの中でいきなりputStrLnなどを呼び出すこともできない。
+These functions are only usable in Handler monad. On the other hand, we can not use functions of other monad directly other functions monadic functions such as putStr.
 
-練習4
+Practice 4
 
-getSmileR関数を変更し、入力された文字列が空の場合はnotFoundを呼び出すようにしてください。
+Modify getSmileR so that it calls notFound when the input string is empty.
 
+# Applicative
 
-# アプリカティブ
-
-Maybe Intの値が複数あり、それらを使ってIntを入力とする関数で計算したいとします。
+Suppose you need to add have multiple Maybe Int values. Because we already have a function for Int values, you would like to use it.
 
     sum3 :: Int -> Int -> Int -> Int
-    sum3 x y z = x + y + z
+    sum3 x y z = x + y + z  -- function for Int values
 
     foo = Just 5
     bar = Just 10
@@ -253,14 +252,14 @@ Maybe Intの値が複数あり、それらを使ってIntを入力とする関�
       z' <- baz
       return $ sum3 x' y' z'
 
-モナドを使ってもいいが、いちいち値を取り出さないといけないので若干長くなってしまいます。こういう時のためにアプリカティブというものがあります。
+You could use monad like this. But even if you use monad, it looks redundant. Applicative can be used in such cases.
 
     result' :: Maybe Int
     result' = sum3 <$> foo <*> bar <*> baz
 
-MaybeはApplicativeという型クラスのインスタンスでもあるので、<$>、<*> という演算子を使って、あたかも普通の関数適用のようにMaybeの中で関数を適用することができます。
+Maybe is an instance of Applicative too. We can "apply" Maybe Int values to a function for Int values using <$> and <*> operators.
 
-データ構造についても同じことができます。
+You can do the similar thing for data structure.
 
     data Car = Car Text Text Int deriving Show
 
@@ -271,13 +270,13 @@ MaybeはApplicativeという型クラスのインスタンスでもあるので�
     car :: Maybe Car
     car = Car <$> company <*> model <*> year
 
-こうするとcarは Just (Car "Toyota" "Lexus" 2013) になります。
+The value of car is Just (Car "Toyota" "Lexus" 2013).
 
-Maybeに限らず、HogeがApplicativeのインスタンスであれば、Hogeの中で普通の関数やデータ構築子を使うことができます。
+It is not limited to Maybe. If Hoge is an instance of Applicative, then we can use pure functions and data constructor to make a value of Hoge.
 
-便利なのでいろいろなライブラリの型がApplicativeのインスタンスになるように作られています。Yesodでは入出力したい型からフォームを作るときにアプリカティブを使います。(後述)
+Various libraries define their types as instances of Applicative. In Yesod, we will make a form from a type of values to input or output. (See below for details)
 
-# Haskellの応用
+# Advanced Haskell
 
 ここでは、Haskellの入門書では詳しく紹介されていませんが、Yesodでコードを書くと出てくるHaskellの言語仕様を紹介しておきます。だいたいの場合はおまじないとして理解しておけばよいでしょう。
 
