@@ -541,7 +541,8 @@ Practice 10
 
 Import Data.Text and write a function which concatenate strings using a function concat.
 
-Hint: Write {-# LANGUAGE OverloadedStrings #-} at the first line of the source file when you use Data.Text.
+Hint: There are two functions "concat" when Data.Text is imported. Use concat of Data.Text.
+Write {-# LANGUAGE OverloadedStrings #-} at the first line of the source file when you use Data.Text.
 
 # Getting started with Yesod
 
