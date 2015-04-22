@@ -539,7 +539,7 @@ By (4), hoge can be referred by H.hoge.
 
 Practice 10
 
-Import Data.Text and write a function which concatenate strings using a function concat.
+Import Data.Text and write a function which concatenate texts of type Text defined in Data.Text using a function concat.
 
 Hint: There are two functions "concat" when Data.Text is imported. Use concat of Data.Text.
 Write {-# LANGUAGE OverloadedStrings #-} at the first line of the source file when you use Data.Text.
