@@ -374,7 +374,7 @@ Practice 6
 
 Suppose we want to make a form to input a Car.
 
-    data Car = Car Text Text Int
+    data Car = Car Text Text Int deriving Show
 
 In scaffold, there is a data constructor Form which defines a type of form for a given type. 
 
