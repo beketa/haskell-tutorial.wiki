@@ -15,6 +15,12 @@ http://www.haskell.org/hoogle/
 
 You can search library function not only by name but also by type.
 
+## Hackage
+
+http://hackage.haskell.org/
+
+You can find various modules.
+
 ## Function
 
 ### Partial application
