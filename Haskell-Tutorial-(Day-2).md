@@ -311,31 +311,31 @@ In Yesod, logging is also implemented using TemplateHaskell.
 
 TemplateHaskell is a mechanism which generates a Haskell syntax tree using Haskell code at compile time. A string enclosed by [whamlet|...|] is parsed by a library function whamlet and generates a Haskell syntax tree. It is used to embed DSL code into Haskell code.
 
-# YesodでBlogシステムを作ってみよう(前編)
+# Let's Develop Blog System using Yesod (Part 1)
 
-## Scaffoldのディレクトリ構造
+## Directory structure of scaffold
 
-* config/routes : URLとハンドラを対応付ける
-* config/models : DBのテーブル定義
-* Handler/ : ハンドラの中身
-* templates/ : HTML、CSS、JSのテンプレート
+* config/routes : Define correspondence between URLs and handlers
+* config/models : Define DB tables
+* Handler/ : Handlers
+* templates/ : Templates of HTML, CSS and JS
 
-## テンプレート
+## Template
 
-ビューとコードは分けられる方がよい。
+You may want to separate view from code.
 
-templates/smile.hamletというファイルを以下のように作成する。
+You can do that by making a file templates/smile.hamlet as follows.
 
     <h1>#{text ++ " (^_^)/"}
 
-そしてハンドラの部分ではそのファイルをインポートするだけにする。
+And import that file from the handler.
 
     getSmileR :: String -> Handler Html
     getSmileR text = defaultLayout $(widgetFile "smile")
 
-.hamletファイルではHTML風の記述ができるが、閉じるタグはなく、代わりにインデントでタグの終わりを表現する。
+You can use HTML-ish notation in .hamlet file. Blocks are expressed by indentations. There is no closing tag.
 
-例
+Example
 
     $doctype 5
     <html>
@@ -353,27 +353,22 @@ templates/smile.hamletというファイルを以下のように作成する。
               <li>#{name} (#{age} years old)
         <footer>^{copyright}
 
-* $doctype 5 : \<!DOCTYPE html\>を生成
-* \#{...} : 中にHaskellの式を書ける。ただしString、Int等の表示可能なもののみ
+* $doctype 5 : Generate \<!DOCTYPE html\>
+* \#{...} : You can write a simple Haskell expression inside that is printable like String or Int.
 * \<h1 .page-title\> : \<h1 class="page-title"\>
-* @{...} : ハンドラ名等のURLに変換可能な型が書ける。routesに追加した場合は自動的にハンドラ名に対応する型が定義されている
-* $if ... $else ... : 条件分岐。その他にも $forall 等の制御構造がある
-* ^{...} : 他のテンプレートのインポート
-
-この他に
-
 * \<div \#hoge\> : \<div id="hoge"\>
+* @{...} : You can write a Haskell expression which can be translated into a URL such as handler added to routes.
+* $if ... $else ... : Conditional branch. You can use $forall as well.
+* ^{...} : Imports other template.
 
-というのが使える。
-
-詳しくは以下を参照:
+Please see the following URL for detail:
 
 http://www.yesodweb.com/book/shakespearean-templates
 
-練習6
+Practice 6
 
-* 出力されるHTMLをいろいろと変更してください。
-* /smile/ へのリンクを追加してください。
+* Modify the template as you like.
+* Add a link to /smile/ into the URL.
 
 ## フォーム
 
