@@ -370,15 +370,15 @@ Practice 6
 * Modify the template as you like.
 * Add a link to /smile/ into the URL.
 
-## フォーム
+## Form
+
+Suppose we want to make a form to input a Car.
 
     data Car = Car Text Text Int
 
-これを入力するフォームを作りたい。
+In scaffold, there is a data constructor Form which defines a type of form for a given type. 
 
-Scaffoldにはデータ型からそれを入出力するフォームの型を作るFormという型構築子が定義されている。
-
-例
+Example
 
     carForm :: Form Car
     carForm = renderDivs $ Car
@@ -386,29 +386,21 @@ Scaffoldにはデータ型からそれを入出力するフォームの型を作
       <*> areq textField "Model" Nothing
       <*> areq intField "Year" Nothing
 
-アプリカティブ!
+You can define a form to input a Car like this. Please note that it is defined in applicative style.
 
-もう少し細かく見てみる。
+Let's look at the type of areq.
 
-    areq :: Field m a              -- textField、intField、passwordField等
-            -> FieldSettings site  -- ラベル、ID等が指定できる
-                                   -- オーバーロードされているので単なる文字列だとラベルだけになる
-            -> Maybe a             -- デフォルト値
+    areq :: Field m a              -- You can specify textField, intField or passwordField
+            -> FieldSettings site  -- You can specify a label or an ID. Because FieldSetting is
+                                   -- an instace of IsString, you can specify just a string.
+            -> Maybe a             -- Default value
             -> AForm m a
 
-areqは必須のフィールド。入力しなくてもいいフィールドはaopt。aoptの場合には対応するフィールドの型はMaybe aでなければならない。
+areq is for a required field. For optional field we can use aopt. aopt must be used for a field whose type is Maybe a.
 
-AForm m がアプリカティブになっている。(この場合 m はHandler)
+For instance of Monad m, AForm m is an instance of Applicative. (In this case, m is Handler)
 
-renderDivsの引数の型をきちんと書くと以下のようになる。
-
-    carAForm :: AForm Handler Car
-    carAForm = Car
-      <$> (areq textField "Company" Nothing :: AForm Handler Text)
-      <*> (areq textField "Model" Nothing   :: AForm Handler Text)
-      <*> (areq intField "Year" Nothing     :: AForm Handler Int)
-
-aoptの例
+Here is an example of aopt.
 
     data Phone = Phone Text Text Int (Maybe Text)
 
@@ -419,38 +411,36 @@ aoptの例
       <*> areq intField "Year" Nothing
       <*> aopt textField "Carrier" Nothing
 
-フォームの実行の仕方
+### How to run form
 
-runFormPostという関数が用意されている。
+There is a function runFormPost.
 
     runFormPost :: Form a -> Handler ((FormResult a, Widget), Enctype)
 
-Handlerモナドの中でフォームを引数にこれを渡すと、
+You can call this function in Handler monad. You can obtain
 
-* FormResult a : a型のデータ(正常に取れていれば)
-* Widget : フォームを表示したもの
+* FormResult a : a value of type a (when it is passed from the client)
+* Widget : View of form
 * Enctype : UrlEncoded or Multipart
 
-が取れることになる。
+Example
 
-例
-
-一個のハンドラで入力と出力を両方やる例。
+You can do input and output in one handler.
 
     postFormTestR :: Handler Html
     postFormTestR = do
       ((result, widget), enctype) <- runFormPost carForm
       case result of
-        -- もし値が取れていれば値を表示
+        -- If you get a value, print it.
         FormSuccess car -> defaultLayout [whamlet|<h1>#{show car}|]
-        -- 値が取れていなければ入力用のフォームを表示
+        -- If you don't, print a form to input a value.
         _ -> defaultLayout [whamlet|<form method=post action=@{FormTestR} enctype=#{enctype}>
                                       ^{widget}
                                       <button>Submit
                            |]
 
-練習7
+Practice 7
 
-* 自分で定義したデータ構造を入出力するフォームを作ってください。
+* Define a data structure and make a form to input a value of it.
 
-おつかれさまでした。
+That is all for today. Thank you.
