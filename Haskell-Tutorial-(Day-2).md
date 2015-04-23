@@ -278,37 +278,38 @@ Various libraries define their types as instances of Applicative. In Yesod, we w
 
 # Advanced Haskell
 
-ここでは、Haskellの入門書では詳しく紹介されていませんが、Yesodでコードを書くと出てくるHaskellの言語仕様を紹介しておきます。だいたいの場合はおまじないとして理解しておけばよいでしょう。
+In this section, I will describe Haskell syntaxes used in Yesod which are usually not described in Haskell introductory books.
 
 ## TemplateHaskell
 
-Haskellの構文をコンパイル時にHaskellコードにより作る仕組み。$(...)で囲まれた部分は通常の式ではなく、Haskellの構文を作る式。
+TemplateHaskell is a mechanism which generates a Haskell syntax tree using Haskell code at compile time. An expression enclosed by $(...) generates a Haskell syntax tree.
 
-括弧を省略する $ とは違うので注意。
+Note that it is different from "$" which is used to omit parenthesis.
 
-例
+Example
 
     $(widgetFile "myfile")
 
-ここでは、myfile.hamletというファイルを読んで、その中身をHaskellのコードに展開している。
+If the content of the file "myfile" is as follows
+
+    <h1>#{text ++ " (^_^)/"}
+
+then the following Haskell code is generated.
 
     [whamlet|<h1>#{text ++ " (^_^)/"}|]
 
-のようなものが生成される。要するにインポートの仕組みを自前で作っている。
+Because Haskell code is generated at compile time, if an included file cannot be read by some reasons, compile error happens.
 
-Haskellコードへの展開はコンパイル時におこなわれるので、ファイルが存在しなかったりするとコンパイルエラーになる。
-
-ログの出力もTemplateHaskellを使って実現されています。
+In Yesod, logging is also implemented using TemplateHaskell.
 
     $(logDebug) "text = " ++ text
-    -- $(logInfo), $(logWarn), $(logError) も使える
+    -- You can also use $(logInfo), $(logWarn) and $(logError).
 
 ## QuasiQuotes
 
     [whamlet|...|]
 
-これもTemplate HaskellのようにHaskellの構文をコンパイル時に作る仕組み。実際には...の部分がHaskellのコードに展開されて置き換えられます。whamletの部分に任意の名前を指定できて、展開の仕方はライブラリで定義できます。
-
+TemplateHaskell is a mechanism which generates a Haskell syntax tree using Haskell code at compile time. A string enclosed by [whamlet|...|] is parsed by a library function whamlet and generates a Haskell syntax tree. It is used to embed DSL code into Haskell code.
 
 # YesodでBlogシステムを作ってみよう(前編)
 
