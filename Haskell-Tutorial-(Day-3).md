@@ -111,51 +111,49 @@ By calling runYesodFbT, we can run FacebookT Auth Handler monad.
 
 Please see sample code in MonadGacha directory (not available now).
 
-# YesodでBlogシステムを作ってみよう(後編)
+# Let's Develop Blog System using Yesod (Part 2)
 
-## DBの読み書き
+## Read from / Write to DB
 
-config/modelsにテーブルを定義すると勝手に型が定義される。
+By defining a table in config/models as follows, Yesod automatically generates a corresponding type.
 
     Article
       title Text
       date UTCTime
       text Text
 
-こうするとArticle Text UTCTime Textという方が使えるようになる。
+This defines a type Article Text UTCTime Text.
 
-SQLのテーブルも定義される。
+This defines an SQL table also.
 
     CREATE TABLE "article" (
-        "id" INTEGER PRIMARY KEY,  -- idが追加される
+        "id" INTEGER PRIMARY KEY,  -- "id" is added.
         "title" VARCHAR NOT NULL,
         "date" TIMESTAMP NOT NULL,
         "text" VARCHAR NOT NULL
     );
 
-DBへのアクセス関数には以下のものがある。
+The following funcations can be used to access DB.
 
-* selectList [where句にあたる条件] [order by, limit等]
+* selectList [where clause] [order by, limit, etc.]
 * insert
 * update
 
-使える演算子などはこちらを参照: http://www.yesodweb.com/book/persistent
+Please see details in: http://www.yesodweb.com/book/persistent
 
-これらの関数の型は以下は以下のとおり。
+The types of these functions are as follows:
 
     insert :: val -> YesodDB App (Key val)
     update :: Key val -> [Update val] -> YesodDB App ()
     selectList :: [Filter val] -> [SelectOpt val] -> YesodDB App [Entity val]
 
-YesodDB Appはモナドになっているので、これらはdoの中にも書ける。
+YesodDB App is a monad. So we can use these functions in do notations. If we write multiple function calls in a do notation, these queries are executed in one transaction.
 
-YesodDB App型を実行するにはrunDBを使う。
+To run YesodDB App monad, use runDB.
 
     runDB :: YesodDB App a -> Handler a
 
-runDBの中にdoで複数書くと1つのトランザクションのなかでそれらのクエリが実行されるらしい。
-
-例
+Example.
 
     runDB $ insert (Article title currentTime text)
     runDB $ selectList [] [OffsetBy from, LimitTo 2, Desc ArticleDate]
@@ -164,13 +162,13 @@ runDBの中にdoで複数書くと1つのトランザクションのなかでそ
       insert (Hoge hoge)
       insert (Fuga fuga)
 
-selectListの戻り値はEntityのリストになっている。これは追加されたキーと値のペアになっている。
+The return value of selectList is a list of Entity. Entity is a pair of a key of an entity and an entity.
 
     data Entity entity = Entity {entityKey :: Key entity, entityVal :: entity}
 
-値のみを取り出したい時はentityValを適用すればよい。
+If you want to use value only, use entityVal.
 
-例
+Example.
 
     ...
     result' <- runDB $ selectList [] [OffsetBy from, LimitTo 2, Desc ArticleDate]
@@ -179,10 +177,10 @@ selectListの戻り値はEntityのリストになっている。これは追加�
     ....
 
 
-練習2
+Practice 2
 
-* config/modelsにデータ型の定義を追加してください。
-* その型のデータをテーブルにinsertし、insertされたデータをselectするハンドラを書いてください。
+* Add data definition to config/models as you like.
+* Write a handler that insert data of that type into a table, or select data from a table.
 
 
 ## JSON
