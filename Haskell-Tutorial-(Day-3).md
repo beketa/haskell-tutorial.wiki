@@ -185,33 +185,31 @@ Practice 2
 
 ## JSON
 
-今まで出てきたハンドラの型は全てHandler Htmlであった。出力されるものがHTMLであったため。
+All handlers are the same type Handler Html by now. This is because those handlers output HTML. We can output JSON by defining handler whose type is Handler Value.
 
-当然ながらJSONも扱うことができる。その場合にはハンドラの方はHandler Valueになる。
-
-Value型を扱うための関数
+Functions to handle Value type:
 
     fromJSON :: FromJSON a => Value -> Result a
     toJSON :: ToJSON a => a -> Value
 
-    ※fromJSONを使うためには、Import.hsにimport Data.Aesonの記述を追加する必要がある
+    ※We need to add "import Data.Aeson" to Import.hs to use fromJSON / toJSON.
 
-toJSON hogeとするためには、hogeの型がToJSON型クラスのインスタンスでなければいけない。
+To apply a value to toJSON,  its type must be an instance of ToJSON.
 
-インスタンス宣言の仕方
+For example, if we want to apply a value of Point, define as follows:
 
     data Point = Point { x :: Double, y :: Double }
 
     instance ToJSON Point where
       toJSON (Point x y) = object ["x" .= x, "y" .= y]
 
-演算子 .= の右側の引数の型もToJSON型クラスのインスタンスでなければいけない。
+Note that the type of the right hand side of operator .= should also be an instance of ToJSON.
 
-ToJSONクラスのインスタンス定義をサボるやり方
+There are some ways to avoid defining ToJSON instance by hand.
 
-その1
+1.
 
-    {-# LANGUAGE DeriveGeneric #-}  -- ファイルの先頭に追加
+    {-# LANGUAGE DeriveGeneric #-}  -- Add at the begging of file
 
     ...
     import GHC.Generics
@@ -221,20 +219,20 @@ ToJSONクラスのインスタンス定義をサボるやり方
 
     instance ToJSON Point
 
-DeriveGenericによりtoJSONのデフォルトの実装ができるため自分で実装を書かなくてよい。
+DeriveGeneric defines the default definition of toJSON.
 
-その2
+2.
 
-config/modelsのデータ型の定義のところに"json"と追加する。
+Add "json" to the data type definition in config/models.
 
     Article json
       title Text
       date UTCTime
       text Text
 
-これだけでArticleがToJSONのインスタンスになる。
+This makes Article an instance of ToJSON.
 
-ただし、上記のやり方は各フィールドがToJSONのインスタンスでなければ使えない。
+Note that every field of Article must be an instance of ToJSON.
 
 
 ## 認証と認可
